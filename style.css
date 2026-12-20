@@ -612,3 +612,47 @@ body {
     flex: 0 0 auto;
     object-fit: contain;
 }
+
+
+/* Compact the embedded Kit newsletter form and center its three reassurance lines. */
+.formkit-form[data-uid="5bcab5dee6"] [data-style="minimal"] {
+    padding: 10px 20px !important;
+}
+
+.formkit-form[data-uid="5bcab5dee6"] .formkit-header {
+    margin: 0 0 8px !important;
+}
+
+.formkit-form[data-uid="5bcab5dee6"] .formkit-header h2 {
+    margin: 0.25em 0 !important;
+    line-height: 1.2;
+    font-size: 1.2em !important;
+}
+
+.formkit-form[data-uid="5bcab5dee6"] .formkit-subheader {
+    display: none !important;
+}
+
+.formkit-form[data-uid="5bcab5dee6"] .formkit-fields {
+    margin: 8px auto 0 !important;
+}
+
+.formkit-form[data-uid="5bcab5dee6"] .formkit-field,
+.formkit-form[data-uid="5bcab5dee6"] .formkit-submit {
+    margin-bottom: 8px !important;
+}
+
+.formkit-form[data-uid="5bcab5dee6"] .formkit-guarantee {
+    margin: 6px 0 !important;
+    text-align: center !important;
+    line-height: 1.35 !important;
+}
+
+.formkit-form[data-uid="5bcab5dee6"] .formkit-guarantee p {
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+.formkit-form[data-uid="5bcab5dee6"] .formkit-powered-by-convertkit-container {
+    margin: 4px 0 0 !important;
+}
