@@ -161,7 +161,27 @@ async function sendContact(ev) {
   document.addEventListener('DOMContentLoaded', function() {
 
   var iframe = document.getElementById('myIframe');
-  iframe.addEventListener('load', function() {
-    iframe.classList.add('loaded');
-  });
+  if (iframe) {
+    iframe.addEventListener('load', function() {
+      iframe.classList.add('loaded');
+    });
+  }
+
+  const newsletterContainer = document.querySelector(".kit-newsletter-form");
+  if (newsletterContainer) {
+    const setNewsletterGuarantee = () => {
+      const guarantee = newsletterContainer.querySelector(".formkit-guarantee p");
+      if (!guarantee) return false;
+
+      guarantee.innerHTML = "And there is no way we will send you spam.<br>Credos wouldn't allow it.<br>Unsubscribe at any time.";
+      return true;
+    };
+
+    if (!setNewsletterGuarantee()) {
+      const newsletterObserver = new MutationObserver(() => {
+        if (setNewsletterGuarantee()) newsletterObserver.disconnect();
+      });
+      newsletterObserver.observe(newsletterContainer, { childList: true, subtree: true });
+    }
+  }
 });
