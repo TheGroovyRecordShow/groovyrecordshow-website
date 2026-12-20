@@ -533,3 +533,33 @@ body {
 .replay-notice p {
     margin: 0.25rem 0;
 }
+
+
+/* IMDb link beside the archive call to action. */
+.imdb-link {
+    margin-top: 1rem;
+}
+
+.imdb-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #fff;
+    text-decoration: none;
+}
+
+.imdb-link a:hover span:last-child {
+    text-decoration: underline;
+}
+
+.imdb-logo {
+    display: inline-block;
+    padding: 0.05rem 0.3rem;
+    border-radius: 3px;
+    background: #f5c518;
+    color: #000;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+    font-weight: 700;
+    line-height: 1.25;
+}
