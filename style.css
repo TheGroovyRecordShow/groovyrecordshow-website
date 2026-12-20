@@ -609,5 +609,6 @@ body {
 .email-mark {
     width: 1rem;
     height: 1rem;
-    fill: currentColor;
+    flex: 0 0 auto;
+    object-fit: contain;
 }
