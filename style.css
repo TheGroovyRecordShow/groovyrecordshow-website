@@ -499,3 +499,37 @@ body {
 #next-show-date {
     color: #fff;
 }
+
+
+/* Upcoming GUTSY replay notice, shown only when a future replay is available. */
+.replay-notice {
+    margin: 0.5rem 0 1rem;
+    padding: 0.25rem 1rem;
+    border-left: 3px solid #e83834;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.replay-notice h3 {
+    margin: 0;
+}
+
+.replay-notice p {
+    margin: 0.25rem 0;
+}
+
+
+/* Upcoming GUTSY replay notice, shown only when a future replay is available. */
+.replay-notice {
+    margin: 0.5rem 0 1rem;
+    padding: 0.25rem 1rem;
+    border-left: 3px solid #e83834;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.replay-notice h3 {
+    margin: 0;
+}
+
+.replay-notice p {
+    margin: 0.25rem 0;
+}
