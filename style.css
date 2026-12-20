@@ -592,3 +592,22 @@ body {
     fill: #5865f2;
     vertical-align: middle;
 }
+
+
+.email-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #fff;
+    text-decoration: none;
+}
+
+.email-contact a:hover {
+    text-decoration: underline;
+}
+
+.email-mark {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+}
