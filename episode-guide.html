@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Episode Guide | The Groovy Record Show</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .guide-wrap { max-width: 720px; margin: 0 auto; }
+    .guide-intro { margin-bottom: 1.5rem; }
+    .season { margin: 1rem 0; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; overflow: hidden; }
+    .season summary { cursor: pointer; padding: .65rem .9rem; font-family: Univers, Verdana, sans-serif; color: #fff; font-size: 1.15rem; background: rgba(255,255,255,.08); }
+    .episode-list { list-style: none; padding: 0 .9rem; margin: 0; }
+    .episode { padding: .8rem 0; border-top: 1px solid rgba(255,255,255,.18); }
+    .episode-title { color: #fff; font-weight: 700; }
+    .episode-date { display: block; font-size: .9rem; opacity: .9; margin: .1rem 0 .3rem; }
+    .listen-link { font-size: .9rem; }
+    .guide-back { display: inline-block; margin: 1rem 0 2rem; }
+  </style>
+</head>
+<body>
+  <main class="guide-wrap">
+    <h1>Episode Guide</h1>
+    <p class="guide-intro">Browse The Groovy Record Show by season. Episode titles link to IMDb; use “Listen on Mixcloud” to hear the archived show.</p>
+    <a class="button guide-back" href="index.html#archive">Back to the main site</a>
+    <div id="episode-guide"></div>
+  </main>
+  <script>
+    // Episode titles and air dates are from IMDb. Mixcloud links were matched
+    // to the corresponding numbered recording in the GUTSY Radio playlist.
+    const episodes = [
+      ["A Musical Crudités Platter","Fri, Sep 17, 2021","tt37956147","the-groovy-record-show-2021-09-17-crudit%C3%A9-platter-show-1"],
+      ["Will It Be This Way Forever?","Fri, Oct 15, 2021","tt37961203","paul-from-ca-101521-7-9pm-show-on-gutsy-radio"],
+      ["Sort of a Halloween Theme","Fri, Oct 29, 2021","tt37961207","the-groovy-record-show-3-paul-from-ca-10292021-on-gutsyradioorg"],
+      ["Mill Valley 1978","Fri, Nov 19, 2021","tt37961210","paul-from-ca-111921-4-6pm-show-on-gutsy-radio"],
+      ["Don't Let Me Be Misunderstood","Fri, Dec 17, 2021","tt37961505","paul-from-ca-12172021-4-6pm-the-groovy-record-show-on-gutsy-radio"],
+      ["Happy New Year, Valerie","Fri, Dec 31, 2021","tt37961506","the-groovy-record-show-paul-from-ca-12-31-2021-on-gutsyradioorg"],
+      ["Play Me Something Good","Sat, Jan 22, 2022","tt37961736","the-groovy-record-show-7-paul-from-ca-01212022-on-gutsyradioorg"],
+      ["With Only a Banana Yellow Transistor Radio","Fri, Feb 18, 2022","tt37961737","the-groovy-record-show-8-paul-from-ca-02182022-on-gutsy-radio"],
+      ["It's Everything About You That I Love","Fri, Mar 18, 2022","tt37961741","the-groovy-record-show-9-paul-from-ca-09172021-on-gutsy-radio"],
+      ["That Ain't The Way To Have Fun","Fri, Apr 15, 2022","tt37961743","the-groovy-record-show-10-paul-from-ca-04152022-on-gutsy-radio"],
+      ["Are You Gonna Be My Acoustic Girl?","Fri, Apr 29, 2022","tt43740032","the-groovy-record-show-11-paul-from-ca-04292022"],
+      ["I'm Getting Closer to My Home","Fri, May 20, 2022","tt43740037","the-groovy-record-show-12-paul-from-ca-05202022-on-gutsy-radio"],
+      ["When Something is Wrong with \"When Something is Wrong with My Baby\"","Fri, Jun 17, 2022","tt43740040","the-groovy-record-show-13-paul-from-ca-06172022-on-gutsy-radio"],
+      ["Bummer in the Summer","Fri, Jul 15, 2022","tt43740043","the-groovy-record-show-14-paul-from-ca-07152022-at-gutsy-radio"],
+      ["Hooligans, Hooligans, Make Up Your Mind","Fri, Jul 29, 2022","tt43740046","the-groovy-record-show-15-paul-from-ca-07292022-on-gutsy-radio"],
+      ["As Many Great Covers as We Can Play","Fri, Aug 19, 2022","tt43740049","the-groovy-record-show-16-paul-from-ca-08192022-on-gutsy-radio"],
+      ["Bounce. Rock. Skate. Roll. (In that order)","Fri, Sep 16, 2022","tt43740051","the-groovy-record-show-17-paul-from-ca-on-gutsy-radio-09162022"],
+      ["You'll Always Be A Pearl","Fri, Sep 30, 2022","tt43740053","the-groovy-record-show-18-paul-from-ca-on-gutsy-radio-09302022"],
+      ["Please Play Both Sides Of the Record","Fri, Oct 21, 2022","tt43740054","the-groovy-record-show-19-paul-from-ca-10212022-on-gutsy-radio"],
+      ["In the Cold, Cold Ground","Fri, Nov 18, 2022","tt43740055","the-groovy-record-show-20-paul-from-ca-on-gutsy-radio-11182022"],
+      ["I Can Dub and Be Cool","Fri, Dec 16, 2022","tt43740056","the-groovy-record-show-21-paul-from-ca-on-gutsy-radio-12162022"],
+      ["This Ain't No Foolin' Around","Fri, Dec 30, 2022","tt43740060","the-groovy-record-show-22-paul-from-ca-on-gutsy-radio-12302022"],
+      ["I Like to Be Around Groovy People","Fri, Jan 20, 2023","tt43740064","the-groovy-record-show-23-paul-from-ca-on-gutsy-radio-01202023"],
+      ["Separate the Wheat from the Chaff","Fri, Feb 17, 2023","tt43740108","the-groovy-record-show-24-paul-from-ca-gutsy-radio-02172023"],
+      ["Got A Lot O' Livin' To Do","Fri, Mar 17, 2023","tt43740110","the-groovy-record-show-25-paul-from-ca-on-gutsy-radio-03172023"],
+      ["Music To Play All Day","Fri, Apr 14, 2023","tt43740112","the-groovy-record-show-26-paul-from-ca-on-gutsy-radio-04142023"],
+      ["I Love Music! (Just As Long As It's Groovin')","Fri, May 12, 2023","tt43740113","the-groovy-record-show-27-paul-from-ca-on-gutsy-radio-05122023"],
+      ["Ain't That a Groove","Fri, Jun 9, 2023","tt43740115","the-groovy-record-show-28-paul-from-ca-on-gutsy-radio-06092023"],
+      ["Everyone's Gone To The Moon","Fri, Jul 7, 2023","tt43740118","the-groovy-record-show-29-paul-from-ca-07072023"],
+      ["Make Your Own Kind Of Music","Fri, Aug 4, 2023","tt43740120","the-groovy-record-show-30-paul-from-ca-on-gutsy-radio-08042023"],
+      ["You Give Me Fever","Fri, Sep 1, 2023","tt43740122","the-groovy-record-show-31-paul-from-ca-09012023"],
+      ["E for Explicit (Thanks, Kendrick Lamar!)","Fri, Sep 29, 2023","tt43740125","the-groovy-record-show-32-paul-from-ca-09292023"],
+      ["No Donuts On My Watch","Fri, Oct 27, 2023","tt43740127","the-groovy-record-show-33-paul-from-ca-on-gutsy-radio-10272023"],
+      ["Happy Tetrazzini Day!","Fri, Nov 24, 2023","tt43740128","the-groovy-record-show-34-paul-from-ca-on-gutsy-radio-11242023"],
+      ["There are Zombies Sitting in the Park","Fri, Dec 22, 2023","tt43740131","the-groovy-record-show-35-paul-from-ca-on-gutsy-radio-12222023"],
+      ["On the Corner of Stanyan and Haight","Fri, Jan 19, 2024","tt43740136","the-groovy-record-show-36-paul-from-ca-on-gutsy-radio-01192024"],
+      ["Right Round Like A Record, Baby","Fri, Feb 16, 2024","tt43740512","the-groovy-record-show-37-paul-from-ca-on-gutsy-radio-02162024"],
+      ["Credos is Kinda Cringing","Fri, Mar 15, 2024","tt43740515","the-groovy-record-show-38-paul-from-ca-on-gutsy-radio-03152024"],
+      ["We Take Requests Very Seriously","Fri, Apr 12, 2024","tt43740516","the-groovy-record-show-39-paul-from-ca-on-gutsy-radio-04122024"],
+      ["Brother Bill's Birthday","Fri, May 10, 2024","tt43740518","the-groovy-record-show-40-paul-from-ca-05102024-on-gutsy-radio"],
+      ["If Not For George Harrison","Fri, Jun 7, 2024","tt43740519","the-groovy-record-show-41-paul-from-ca-on-gutsy-radio-06072024"],
+      ["Groove Is In The Heart","Fri, Jul 5, 2024","tt43740520","the-groovy-record-show-paul-from-ca-42-070524-gutsy-radio"],
+      ["Shake A Tail Feather","Fri, Aug 2, 2024","tt43740521","the-groovy-record-show-43-paul-from-ca-on-gutsy-radio-08022024"],
+      ["A Double Shot of Blood, Sweat, & Tears","Fri, Aug 30, 2024","tt43740524","the-groovy-record-show-44-paul-from-ca-on-gutsy-radio-08302024"],
+      ["Credos Saves The Day","Fri, Sep 27, 2024","tt43740525","the-groovy-record-show-45-paul-from-ca-on-gutsy-radio-09272024"],
+      ["F-I-R-E-I-N-C-R-E-D-O-S","Fri, Oct 25, 2024","tt43740527","the-groovy-record-show-46-paul-from-ca-on-gutsy-radio-10252024"],
+      ["What Does It Take To Win Your Heart?","Fri, Nov 22, 2024","tt43740529","the-groovy-record-show-47-paul-from-ca-on-gutsy-radio-11222024"],
+      ["I Dig Everything","Fri, Dec 20, 2024","tt43740531","the-groovy-record-show-48-paul-from-ca-on-gutsy-radio-12202024"],
+      ["6 Songs from '66","Fri, Jan 17, 2025","tt43740537","the-groovy-record-show-49-paul-from-ca-on-gutsy-radio-01172025"],
+      ["Happy Valentine's & 50th Show Birthday!","Fri, Feb 14, 2025","tt43740580","the-groovy-record-show-50-paul-from-ca-on-gutsy-radio-02142025"],
+      ["Papa Sang Bass","Fri, Mar 14, 2025","tt43740582","the-groovy-record-show-51-paul-from-ca-on-gutsy-radio-03142025"],
+      ["Blondie Times 2","Fri, Apr 11, 2025","tt43740583","the-groovy-record-show-52-paul-from-ca-on-gutsy-radio-04112025"],
+      ["All Music, All Music","Fri, May 9, 2025","tt43740584","the-groovy-record-show-53-paul-from-ca-on-gutsy-radio-05092025"],
+      ["It's a Family Affair","Fri, Aug 1, 2025","tt43740586","the-groovy-record-show-54-paul-from-ca-on-gutsy-radio-08012025"],
+      ["I'm Witchoo","Fri, Aug 29, 2025","tt43740588","the-groovy-record-show-55-paul-from-ca-on-gutsy-radio-08292025"],
+      ["Before Beyoncé, There Was Linda Martell","Fri, Sep 26, 2025","tt43740589","the-groovy-record-show-56-paul-from-ca-on-gutsy-radio-09262025"],
+      ["Stax Records and more!","Fri, Oct 24, 2025","tt43740592","the-groovy-record-show-57-paul-from-ca-on-gutsy-radio-10242025"],
+      ["On Shows Without Credos","Fri, Nov 21, 2025","tt43740594","the-groovy-record-show-58-paul-from-ca-on-gutsy-radio-11212025"],
+      ["Introducing: Groovy Bingo","Fri, Dec 19, 2025","tt43740597","the-groovy-record-show-59-playlist-12192025"],
+      ["Reasons To Go Out With A Bang","Fri, Jan 16, 2026","tt43740601","the-groovy-record-show-60-paul-from-ca-on-gutsy-radio-01162026"],
+      ["Happy Valentine's Eve","Fri, Feb 13, 2026","tt43741247","the-groovy-record-show-61-paul-from-ca-on-gutsy-radio-02132026"],
+      ["Groove Fatale","Fri, Mar 13, 2026","tt43741258","the-groovy-record-show-62-paul-from-ca-on-gutsy-radio-03132026"],
+      ["I'll Be Good To You","Fri, Apr 10, 2026","tt43741270","the-groovy-record-show-63-paul-from-ca-on-gutsy-radio-04102026"],
+      ["64 Times","Fri, Jun 5, 2026","tt43741283","the-groovy-record-show-64-06052026-on-gutsy-radio"],
+      ["Both Feet on The Ground","Fri, Jul 3, 2026","tt43741307","the-groovy-record-show-65-07032026-paul-from-ca-on-gutsyradio"],
+      ["37 Great Songs from One Great Year: 1966","Fri, Jul 31, 2026","tt43741323","the-groovy-record-show-66-paul-from-ca-07312026"]
+    ];
+    const seasonSizes = [6, 16, 13, 13, 11, 7];
+    const root = document.getElementById("episode-guide");
+    let start = 0;
+    seasonSizes.forEach((count, seasonIndex) => {
+      const season = seasonIndex + 1;
+      const details = document.createElement("details");
+      details.className = "season";
+      const summary = document.createElement("summary");
+      summary.textContent = `Season ${season} · ${count} episodes`;
+      details.appendChild(summary);
+      const list = document.createElement("ol");
+      list.className = "episode-list";
+      for (let i = 0; i < count; i += 1) {
+        const [title, date, imdbId, mixcloudSlug] = episodes[start + i];
+        const episodeNumber = i + 1;
+        const item = document.createElement("li");
+        item.className = "episode";
+        const titleLink = document.createElement("a");
+        titleLink.className = "episode-title";
+        titleLink.href = `https://www.imdb.com/title/${imdbId}/`;
+        titleLink.target = "_blank";
+        titleLink.rel = "noopener noreferrer";
+        titleLink.textContent = `S${season}.E${episodeNumber} · ${title}`;
+        const dateText = document.createElement("span");
+        dateText.className = "episode-date";
+        dateText.textContent = date;
+        const listen = document.createElement("a");
+        listen.className = "listen-link";
+        listen.href = `https://www.mixcloud.com/gutsyradio/${mixcloudSlug}/`;
+        listen.target = "_blank";
+        listen.rel = "noopener noreferrer";
+        listen.textContent = "Listen on Mixcloud";
+        item.append(titleLink, dateText, listen);
+        list.appendChild(item);
+      }
+      start += count;
+      details.appendChild(list);
+      root.appendChild(details);
+    });
+  </script>
+</body>
+</html>
