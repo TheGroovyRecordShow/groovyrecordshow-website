@@ -660,12 +660,12 @@ body {
 
 /* Let the upper astronaut drift down to Song Request and return to the intro. */
 .astronaut.astrv1 {
-    animation: astronaut-space-float 110s ease-in-out infinite paused;
+    animation: none;
     will-change: transform;
 }
 
  .astronaut.astrv1.astronaut-float-active {
-    animation-play-state: running;
+    animation: astronaut-space-float 110s ease-in-out infinite;
 }
 
 @keyframes astronaut-space-float {
