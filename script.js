@@ -184,4 +184,29 @@ async function sendContact(ev) {
       newsletterObserver.observe(newsletterContainer, { childList: true, subtree: true });
     }
   }
+  const floatingAstronaut = document.querySelector(".astronaut.astrv1");
+  const songRequestHeading = [...document.querySelectorAll("h2")]
+    .find((heading) => heading.textContent.trim().toLowerCase() === "song request");
+
+  if (floatingAstronaut && songRequestHeading) {
+    const updateAstronautFloatDistance = () => {
+      const astronautRect = floatingAstronaut.getBoundingClientRect();
+      const requestRect = songRequestHeading.getBoundingClientRect();
+      const travelDistance = Math.max(
+        0,
+        requestRect.top - astronautRect.top - astronautRect.height + 12
+      );
+      floatingAstronaut.style.setProperty("--astronaut-float-distance", `${travelDistance}px`);
+    };
+
+    requestAnimationFrame(updateAstronautFloatDistance);
+    window.addEventListener("load", () => requestAnimationFrame(updateAstronautFloatDistance), { once: true });
+    window.addEventListener("resize", () => requestAnimationFrame(updateAstronautFloatDistance));
+
+    if ("ResizeObserver" in window) {
+      const pageLayoutObserver = new ResizeObserver(() => requestAnimationFrame(updateAstronautFloatDistance));
+      pageLayoutObserver.observe(document.body);
+    }
+  }
+
 });
