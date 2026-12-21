@@ -656,3 +656,26 @@ body {
 .formkit-form[data-uid="5bcab5dee6"] .formkit-powered-by-convertkit-container {
     margin: 4px 0 0 !important;
 }
+
+
+/* Let the upper astronaut drift down to Song Request and return to the intro. */
+.astronaut.astrv1 {
+    animation: astronaut-space-float 110s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes astronaut-space-float {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40%, 50% {
+        transform: translateX(-50%) translateY(var(--astronaut-float-distance, 0px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .astronaut.astrv1 {
+        animation: none;
+        will-change: auto;
+    }
+}
