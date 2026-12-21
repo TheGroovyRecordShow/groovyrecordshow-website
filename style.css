@@ -665,7 +665,7 @@ body {
 }
 
  .astronaut.astrv1.astronaut-float-active {
-    animation: astronaut-space-float 50s ease-in-out infinite;
+    animation: astronaut-space-float 25s ease-in-out infinite;
 }
 
 @keyframes astronaut-space-float {
