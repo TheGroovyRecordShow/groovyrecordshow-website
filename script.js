@@ -192,9 +192,11 @@ async function sendContact(ev) {
     const updateAstronautFloatDistance = () => {
       const astronautRect = floatingAstronaut.getBoundingClientRect();
       const requestRect = songRequestHeading.getBoundingClientRect();
+      const currentTransform = new DOMMatrixReadOnly(getComputedStyle(floatingAstronaut).transform);
+      const astronautBaseTop = astronautRect.top - currentTransform.m42;
       const travelDistance = Math.max(
         0,
-        requestRect.top - astronautRect.top - astronautRect.height + 12
+        requestRect.top - astronautBaseTop - astronautRect.height + 12
       );
       floatingAstronaut.style.setProperty("--astronaut-float-distance", `${travelDistance}px`);
     };
