@@ -665,14 +665,14 @@ body {
 }
 
  .astronaut.astrv1.astronaut-float-active {
-    animation: astronaut-space-float 110s ease-in-out infinite;
+    animation: astronaut-space-float 50s ease-in-out infinite;
 }
 
 @keyframes astronaut-space-float {
     0%, 100% {
         transform: translateX(-50%) translateY(0);
     }
-    40%, 50% {
+    44%, 56% {
         transform: translateX(-50%) translateY(var(--astronaut-float-distance, 0px));
     }
 }
