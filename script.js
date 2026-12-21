@@ -203,6 +203,15 @@ async function sendContact(ev) {
 
     requestAnimationFrame(updateAstronautFloatDistance);
     window.addEventListener("load", () => requestAnimationFrame(updateAstronautFloatDistance), { once: true });
+
+    let lastScrollY = window.scrollY;
+    window.addEventListener("scroll", () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > lastScrollY && currentScrollY > 20) {
+        floatingAstronaut.classList.add("astronaut-float-active");
+      }
+      lastScrollY = currentScrollY;
+    }, { passive: true });
     window.addEventListener("resize", () => requestAnimationFrame(updateAstronautFloatDistance));
 
     if ("ResizeObserver" in window) {
