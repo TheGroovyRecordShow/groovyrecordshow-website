@@ -723,3 +723,43 @@ body {
     color: #f5c518;
     font-weight: 700;
 }
+
+
+/* Playful Credos sayings above the testimonials. */
+.credos-sayings {
+    margin: 2rem auto 0;
+    max-width: 620px;
+    text-align: center;
+}
+
+.credos-sayings h2 {
+    margin-bottom: 1rem;
+}
+
+.credos-sayings ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.credos-sayings li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.2rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid rgba(245, 197, 24, 0.45);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+    .credos-sayings ul {
+        grid-template-columns: 1fr;
+    }
+}
