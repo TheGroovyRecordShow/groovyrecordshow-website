@@ -537,7 +537,7 @@ body {
 
 /* IMDb link beside the archive call to action. */
 .imdb-link {
-    margin-top: 1rem;
+    margin: 1rem 0 2rem;
 }
 
 .imdb-link a {
