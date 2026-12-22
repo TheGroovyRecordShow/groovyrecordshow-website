@@ -683,3 +683,43 @@ body {
         will-change: auto;
     }
 }
+
+
+/* Listener and host testimonials above the site credits. */
+.testimonials {
+    margin: 2rem auto 0;
+    max-width: 620px;
+    text-align: center;
+}
+
+.testimonials h2 {
+    margin-bottom: 1rem;
+}
+
+.testimonials blockquote {
+    margin: 0.75rem 0;
+    padding: 0.8rem 1rem;
+    border-left: 3px solid #f5c518;
+    border-radius: 0 8px 8px 0;
+    background: rgba(255, 255, 255, 0.07);
+    text-align: left;
+}
+
+.testimonials blockquote p {
+    margin: 0 0 0.35rem;
+    color: #fff;
+    font-style: italic;
+}
+
+.testimonials cite {
+    display: block;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.88rem;
+    text-align: right;
+}
+
+.credos-signoff {
+    margin: 1rem 0 0;
+    color: #f5c518;
+    font-weight: 700;
+}
